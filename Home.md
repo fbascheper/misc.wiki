@@ -4,6 +4,6 @@
 
 * Conferences
 ** JavaOne 2015
-*** [What's new in JSR 374: Java API for JSON processing](javaone/2015/jsonp/Home.md)
 *** [Invoke dynamic (JSR-292) for mere mortals (i.e. not compiler writers)]((javaone/2015/invokedynamic/Home.md)
-
+*** [What's new in JSR 374: Java API for JSON processing](javaone/2015/jsonp/Home.md)
+*** [Project Jigsaw: under the hood](javaone/2015/jigsaw/Home.md)
