@@ -11,12 +11,11 @@ met een eigen methode.
 Tijdens de sessie gedemonstreerd met een JCA gebaseerde twitter client
 die (met twitter4J) reageerde op twitter berichten.
 
-## Voorbeelden
-* [Sheldon - SSH client](https://tomitribe.io/projects/sheldon)
+## JEE 7 specifieke voorbeelden
+* Sheldon SSH client
   * [Sheldon starter project](https://github.com/tomitribe/sheldon-starter-project)
-* [Chatterbox - XMPP client met Google Chat](https://tomitribe.io/projects/chatterbox)
-* Verschillende JEE7 gebaseerde starter projecten:
-  * [Connector starter project](https://github.com/tomitribe/connector-starter-project)
-  * [Connector starter project met security](https://github.com/tomitribe/connector-starter-project-with-security)
-  * [Inbound connector starter project](https://github.com/tomitribe/connector-starter-project-inbound)
-  * [Outbound connector starter project](https://github.com/tomitribe/connector-starter-project-outbound)
+  * [Sheldon - SSH client](https://tomitribe.io/projects/sheldon)
+* [Chatterbox - IMAP, Twitter, XMPP Google Chat](https://tomitribe.io/projects/chatterbox)
+  * [Chatterbox - IMAP](https://github.com/tomitribe/chatterbox/tree/master/chatterbox-imap)
+  * [Chatterbox - Twitter4J](https://github.com/tomitribe/chatterbox/tree/master/chatterbox-twitter)
+  * [Chatterbox - XMPP / Google Chat](https://github.com/tomitribe/chatterbox/tree/master/chatterbox-xmpp)
