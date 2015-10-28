@@ -2,26 +2,26 @@
 
 ## IETF RFC 7159 (New JSON Standard) 
 * Changes
-** Any JSON value can be the root of a JSON
-** Originally (RFC 4627) the root must be a JSON array or object
+  * Any JSON value can be the root of a JSON
+  * Originally (RFC 4627) the root must be a JSON array or object
 
 Json API changes
 * Json class
-** public static JSonString createValue(String value)
-** public static JSonNumber createValue(int value)
+  * public static JSonString createValue(String value)
+  * public static JSonNumber createValue(int value)
 * JsonReader
-** defualt JsonValue readValue()
+  * default JsonValue readValue()
 * JsonWriter
-** default void write JsonValue()
+  * default void write JsonValue()
 
 
 ## JsonArray and JsonObject transformations
 * Transformation onimmutable JsonArray and JsonObject
 * Low level operations used in JsonPatch
 * Use builder patter (JsonBuilder)
-** Create builder with initial JsonArray or JsonObject
-** Add editing operations to builders
-** Builder returns immutable JsonArray or JsonObject when done.
+  * Create builder with initial JsonArray or JsonObject
+  * Add editing operations to builders
+  * Builder returns immutable JsonArray or JsonObject when done.
 
 JsonArray target = Json.createArrayBuilder().add().build();
 JsonArrayBuilder builder = Json.create
@@ -33,11 +33,11 @@ JsonArrayBuilder builder = Json.create
 
 * Specification: IETF RFC 6901
 * String syntax for identifying a specific value
-** /authoer/name
-** /parents/0
+  * `/authoer/name`
+  * `/parents/0`
 * Escaping of special characters
-** '/' => '~1'
-** '~' => '~0'
+  * `'/'` => '~1'
+  * `'~'` => '~0'
 * Is always absolute, relative is *not* allowed.
 
 
@@ -46,9 +46,9 @@ JsonArrayBuilder builder = Json.create
     JsonValue name = p.getValue(commit);
 
 * Apply operations to a pointer
-** add(JsonStructure, JsonValue)
-** replace(JsonStructure, JsonValue)
-** remove(JsonStructure)
+  * add(JsonStructure, JsonValue)
+  * replace(JsonStructure, JsonValue)
+  * remove(JsonStructure)
 
 
     JsonStructure commit = reader.read();
@@ -61,8 +61,8 @@ JsonArrayBuilder builder = Json.create
 
 * How are you updating JSON documents?
 * PUT? Not always intention clear 
-** if you put a null in a field, is it deleted, or nullified
-** how to represent move a substructure within a document??
+  * if you put a null in a field, is it deleted, or nullified
+  * how to represent move a substructure within a document??
 * Json patch -==> solution
 
 * Standardise update operation
@@ -72,8 +72,8 @@ JsonArrayBuilder builder = Json.create
 
 
 * Extra operation, not mandated by the spec:
-** Diff between two documents 
-   This is useful in case of conflicts (allows Reverse operation)
+  * Diff between two documents
+  * This is useful in case of conflicts (allows Reverse operation)
 
 
 JsonArray diff = JsonPatch.diff(commit1, commit2);
@@ -93,7 +93,7 @@ JsonArray diff = JsonPatch.diff(commit1, commit2);
 
 ### New static methods:
 * JSonCollectors.toJsonArray()
-** Accumulates values in a JsonArray
+  * Accumulates values in a JsonArray
 
 
 
@@ -126,19 +126,14 @@ JsonArray diff = JsonPatch.diff(commit1, commit2);
     JsonArray result = (new JsonPatch(patch)).apply(contacts);
 
 
-* toJsonObject()
-** Accumulates 
-* groupBy()
-** implements a "group by" operations on the values.
-
 ## Big JSON Processing
 
-Use cases: 
+### Use cases:
 * JSON contents is too big to build data model in memory
 * Dynamically generated JSON
 * Usually interested in only small fraction of data
 
-New JsonParser API
+### New JsonParser API
 * JsonParser parses JSON using streaming model
 * pull model, under user control
 * efficient in execution and memory usage
