@@ -9,8 +9,9 @@
 2. Fix first problem
 3. Repeat
 
-### Book: Fearless change:  pattern for introducing new ideas
-Mary Lynn Manns, Linda Rising
+#### Suggested book: Fearless change: pattern for introducing new ideas
+
+![alt text](./images/book-fearless-change.jpg "Fearless change: pattern for introducing new ideas")
 
 ### Analysis
 * Find previous failures by looking policies

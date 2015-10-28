@@ -1,19 +1,8 @@
 #  What's new in Java API for JSON processing (JSR 374) CON 3561
 
-## IETF RFC 7159 (New JSON Standard) 
-* Changes
-  * Any JSON value can be the root of a JSON
-  * Originally (RFC 4627) the root must be a JSON array or object
-
-Json API changes
-* Json class
-  * public static JSonString createValue(String value)
-  * public static JSonNumber createValue(int value)
-* JsonReader
-  * default JsonValue readValue()
-* JsonWriter
-  * default void write JsonValue()
-
+## Implementation of the new JSON standard (IETF RFC 7159)
+Any JSON value can now be the root of a JSON, whereas originally (RFC 4627)
+the root must be a JSON array or object.
 
 ## JsonArray and JsonObject transformations
 * Transformation onimmutable JsonArray and JsonObject
@@ -23,17 +12,9 @@ Json API changes
   * Add editing operations to builders
   * Builder returns immutable JsonArray or JsonObject when done.
 
-JsonArray target = Json.createArrayBuilder().add().build();
-JsonArrayBuilder builder = Json.create
-
-(zie foto)
-
-
-## JSON Pointer
-
-* Specification: IETF RFC 6901
+## Implementation of JSON pointer standard (IETF RFC 6901)
 * String syntax for identifying a specific value
-  * `/authoer/name`
+  * `/author/name`
   * `/parents/0`
 * Escaping of special characters
   * `'/'` => '~1'
@@ -55,35 +36,32 @@ JsonArrayBuilder builder = Json.create
     JsonPointer p = new JsonPointer("/author/name");
     JsonStructure newCommit = p.replace(commit, Json.createValue("andugumbrecht"));
 
-
-
 ## JSON Patch, JSON merge patch
 
 * How are you updating JSON documents?
-* PUT? Not always intention clear 
-  * if you put a null in a field, is it deleted, or nullified
-  * how to represent move a substructure within a document??
-* Json patch -==> solution
+  * PUT? The intention of PUT is not always clear:
+    * if you put a null in a field, is it deleted, or nullified
+    * how to represent move a substructure within a document??
+  * Two new solutions are coming:
+    * JSON patch
+    * JSON merge patch
 
-* Standardise update operation
-* sequence of operations (insert, update, delete)
-
-(foto's)
-
-
-* Extra operation, not mandated by the spec:
+### JSON Patch implentation
+This is a standardised update operation
+* There are three op-codes (operations):
+  * insert
+  * update
+  * delete
+* Jersey implements an extra operation, not mandated by the spec:
   * Diff between two documents
   * This is useful in case of conflicts (allows Reverse operation)
+  * Example: `JsonArray diff = JsonPatch.diff(commit1, commit2);`
 
-
-JsonArray diff = JsonPatch.diff(commit1, commit2);
-
-
-### Json merge patch
-* Standardised *update* operation
+### JSON merge patch
+This is a standardised **update-only** operation
 * Passing null value means delete
 * Hence you cannot nullify something
-* Again: extra operation, not mandated by the spec ==> Diff between two documents 
+* Jersey once again implements the not mandated diff operation
 
 ## JSON Queries
 * Working with java.util.stream.Stream
